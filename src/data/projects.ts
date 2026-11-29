@@ -82,7 +82,7 @@ export const projects: Project[] = [
       "Automated Credit Appraisal Memo export for IC notes, a SQLite rating-drift audit trail, and pytest tests on ratio edge cases and schema integrity.",
     ],
     stack: ["Python", "Streamlit", "RandomForest", "SQLite", "pytest"],
-    liveUrl: "https://cpse-bond-monitor-5tja7mem5nbjmlr7rjbafn.streamlit.app/",
+    liveUrl: "https://cpse-bond-monitor-mmpyjjfuhfywas6xi2geqg.streamlit.app/",
     repo: "cpse-bond-monitor",
     sleeps: true,
   },
