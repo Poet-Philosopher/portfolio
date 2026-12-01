@@ -3,34 +3,30 @@
 @tailwind utilities;
 
 /*
-  Light is "paper and ink": ledger-green paper, near-white ledger sheets on top of it,
-  blue-green ink and a margin-rule red. Dark is "terminal at midnight": deep teal-black and amber.
-  Both themes use the same roles, so every component works in either without changes.
+  Dark is the default: "terminal at night", near-black blue ink, cyan signal, green for gains.
+  Light is "daylight terminal": cool white sheets, deep teal signal. Same roles in both themes.
 */
 :root,
-:root[data-theme="light"] {
-  --paper: 234 239 233;
-  --surface: 250 251 248;
-  --ink: 15 31 27;
-  --muted: 66 82 76;
-  --rule: 178 190 181;
-  --accent: 168 38 31;
-  --ok: 22 112 66;
-  --line: rgb(15 31 27 / 0.035);
-  --sheet-shadow: 0 1px 0 rgb(15 31 27 / 0.06), 0 16px 30px -20px rgb(15 31 27 / 0.32);
+:root[data-theme="dark"] {
+  --paper: 5 8 14;
+  --surface: 11 17 27;
+  --ink: 226 234 244;
+  --muted: 131 148 170;
+  --rule: 31 44 62;
+  --accent: 34 211 238;
+  --ok: 52 211 153;
+  color-scheme: dark;
 }
 
-:root[data-theme="dark"] {
-  --paper: 11 19 23;
-  --surface: 17 28 33;
-  --ink: 220 230 226;
-  --muted: 147 166 160;
-  --rule: 38 54 60;
-  --accent: 230 176 75;
-  --ok: 94 200 140;
-  --line: rgb(230 176 75 / 0.03);
-  --sheet-shadow: none;
-  color-scheme: dark;
+:root[data-theme="light"] {
+  --paper: 239 243 248;
+  --surface: 252 253 255;
+  --ink: 8 16 30;
+  --muted: 70 86 108;
+  --rule: 197 207 221;
+  --accent: 0 108 135;
+  --ok: 14 122 82;
+  color-scheme: light;
 }
 
 @layer base {
@@ -40,12 +36,17 @@
   }
   body {
     @apply bg-paper font-serif text-ink antialiased;
-    font-size: 1.0625rem;
-    line-height: 1.7;
+    font-size: 1rem;
+    line-height: 1.65;
     font-optical-sizing: auto;
-    /* Faint ruled lines, like ledger paper. */
-    background-image: linear-gradient(to bottom, var(--line) 1px, transparent 1px);
-    background-size: 100% 2.125rem;
+  }
+  h1,
+  h2 {
+    letter-spacing: -0.03em;
+  }
+  /* Space Grotesk has no italic; emphasis comes from colour and size instead. */
+  .italic {
+    font-style: normal;
   }
   h1,
   h2,
@@ -99,25 +100,75 @@
   .link {
     @apply underline decoration-ink/45 underline-offset-4 transition-colors hover:text-accent hover:decoration-accent;
   }
-  /* Accounting-style double rule between the two ledger columns. */
   .ledger-divide {
-    border-left: 3px double rgb(var(--accent) / 0.7);
+    border-left: 1px solid rgb(var(--rule));
   }
-  .drop-cap::first-letter {
-    float: left;
-    font-size: 4.4em;
-    line-height: 0.78;
-    padding: 0.06em 0.1em 0 0;
-    color: rgb(var(--accent));
-  }
+  .drop-cap,
   .hang-quote {
-    text-indent: -0.42em;
+    /* retired ledger devices, kept as no-ops so markup stays valid */
   }
-}
-
-/* Light mode: ledger sheets lift off the paper (dark mode has no shadow). */
-.bg-surface {
-  box-shadow: var(--sheet-shadow);
+  /* Instrument panel: a cursor-lit surface. Light and border follow the pointer. */
+  .spot {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border: 1px solid rgb(var(--rule));
+    border-radius: 6px;
+    background: rgb(var(--surface));
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s;
+  }
+  .spot::before,
+  .spot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s;
+    border-radius: inherit;
+  }
+  .spot::before {
+    z-index: -1;
+    background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgb(var(--accent) / 0.12), transparent 70%);
+  }
+  .spot::after {
+    padding: 1px;
+    background: radial-gradient(200px circle at var(--mx, 50%) var(--my, 50%), rgb(var(--accent) / 0.8), transparent 70%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  }
+  .spot:hover::before,
+  .spot:hover::after,
+  .spot:focus-within::before,
+  .spot:focus-within::after {
+    opacity: 1;
+  }
+  .hud {
+    @apply font-mono text-xs text-muted;
+  }
+  .ticker-track {
+    display: flex;
+    width: max-content;
+    animation: ticker 48s linear infinite;
+  }
+  .ticker[data-paused="true"] .ticker-track,
+  .ticker:hover .ticker-track {
+    animation-play-state: paused;
+  }
+  @keyframes ticker {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ticker-track {
+      animation: none;
+    }
+    .spot {
+      transition: none;
+    }
+  }
 }
 
 /* Form fields and filter chips keep a 3:1 outline against the page in both themes. */
@@ -130,17 +181,4 @@ input[type="search"]:focus-visible,
 input[type="email"]:focus-visible,
 button[aria-pressed="false"]:hover {
   border-color: rgb(var(--accent));
-}
-
-/* The margin rule of a ledger page, fixed beside the content column. */
-.ledger-margin {
-  position: fixed;
-  top: 0;
-  bottom: 0;
-  left: max(8px, calc(50vw - 35.5rem));
-  width: 5px;
-  border-left: 1px solid rgb(var(--accent) / 0.5);
-  border-right: 1px solid rgb(var(--accent) / 0.5);
-  pointer-events: none;
-  z-index: 0;
 }

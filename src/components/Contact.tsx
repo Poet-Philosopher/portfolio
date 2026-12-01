@@ -14,7 +14,7 @@ export function Contact() {
       <SectionHeading id="contact" title="Contact">
         Open to internships in investment banking, private equity, venture capital and consulting. Email is the quickest way to reach me.
       </SectionHeading>
-      <dl className="max-w-2xl divide-y divide-rule border-y border-ink/25">
+      <dl className="max-w-2xl divide-y divide-rule border-y border-rule">
         {rows.map((r) => (
           <div key={r.label} className="grid gap-1 py-4 sm:grid-cols-4 sm:gap-4">
             <dt className="font-sans text-sm text-muted">{r.label}</dt>

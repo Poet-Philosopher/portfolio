@@ -42,7 +42,7 @@ export const projects: Project[] = [
     details: [
       "Trading comps with peer multiples, outlier exclusion and implied valuation ranges. DCF with a WACC build, a Gordon growth terminal value and an exit-multiple terminal value, plus sensitivity tables.",
       "LBO model with senior and mezzanine debt (cash and PIK interest), a cash sweep, sponsor IRR, returns attribution, and a solver for the maximum entry price at a chosen hurdle IRR.",
-      "Applied to 5 case studies (Berger Paints, Dabur, Marico, Havells, Pidilite). On Berger Paints, the DCF blended value is Rs 317 per share, 33% below the Rs 476 market price, and LBO ability-to-pay is capped at about 21x EBITDA (Rs 354) at a 20% hurdle IRR. A 25% premium returns only 6.2% IRR and 1.35x, so the IC memo says pass.",
+      "Applied to 5 case studies (Berger Paints, Dabur, Marico, Havells, Pidilite). On Berger Paints (bundled snapshot of 30 November 2026), the DCF blended value is Rs 315 per share, 33% below the Rs 470 market price, and LBO ability-to-pay is capped at about 21x EBITDA (Rs 351) at a 20% hurdle IRR. A 25% premium returns only 6.2% IRR and 1.35x, so the IC memo says pass.",
       "Football field combining every method into one valuation range, with the IC memo generated from the same model outputs.",
       "Live yfinance data with GitHub Actions-refreshed snapshots, a Playwright keep-alive job, a formula-driven Excel export of the model, and 36 automated pytest tests covering the valuation maths and an app smoke test.",
     ],

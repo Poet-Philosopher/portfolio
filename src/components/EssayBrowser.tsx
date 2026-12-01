@@ -60,7 +60,7 @@ export function EssayBrowser({ items, tags, gridSize }: { items: Item[]; tags: s
       ) : (
         <ul className="mt-6 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
           {results.map(({ essay, pinned }) => (
-            <li key={essay.slug} className="flex flex-col border-t border-ink/25 pt-4">
+            <li key={essay.slug} className="flex flex-col border-t border-rule pt-4">
               {essay.image && (
                 <Image src={essay.image} alt="" width={640} height={400} unoptimized loading="lazy" className="mb-4 aspect-[16/10] w-full border border-ink/15 object-cover" />
               )}

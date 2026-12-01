@@ -15,11 +15,12 @@ const nav = [
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   return (
-    <header className="sticky top-0 z-40 border-b border-rule bg-paper/90 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-rule bg-paper/70 backdrop-blur-xl">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-3 md:px-10">
         <a href="#top" className="flex items-baseline gap-3">
+          <span aria-hidden="true" className="h-2 w-2 self-center rounded-full bg-accent" />
           <span className="font-serif text-lg">Abhimanyu Patel</span>
-          <span className="hidden font-serif text-sm italic text-muted sm:inline">poet philosopher</span>
+          <span className="hidden font-mono text-xs text-muted sm:inline">poet philosopher</span>
         </a>
         <nav aria-label="Primary" className="hidden md:block">
           <ul className="flex items-center gap-6 font-sans text-sm">

@@ -11,7 +11,7 @@ export function Credentials() {
         <div className="space-y-14 lg:col-span-7">
           <Reveal>
             <h3 className="font-serif text-2xl">Qualification</h3>
-            <div className="mt-4 border-y border-ink/25 py-4">
+            <div className="mt-4 border-y border-rule py-4">
               <p className="font-serif text-xl">CFA Program, Level 1 candidate</p>
               <p className="font-sans text-sm text-muted">Registered with CFA Institute. Target exam date: February 2027.</p>
             </div>
@@ -19,7 +19,7 @@ export function Credentials() {
 
           <Reveal>
             <h3 className="font-serif text-2xl">Certificates</h3>
-            <ul className="mt-4 divide-y divide-rule border-y border-ink/25">
+            <ul className="mt-4 divide-y divide-rule border-y border-rule">
               {profile.certificates.map((c) => (
                 <li key={c.title} className="grid gap-1 py-4 sm:grid-cols-12 sm:gap-4">
                   <div className="sm:col-span-10">
@@ -37,7 +37,7 @@ export function Credentials() {
 
           <Reveal>
             <h3 className="font-serif text-2xl">Education</h3>
-            <div className="mt-4 divide-y divide-rule border-y border-ink/25">
+            <div className="mt-4 divide-y divide-rule border-y border-rule">
               {profile.education.map((e) => (
                 <div key={e.school} className="grid gap-1 py-4 sm:grid-cols-12 sm:gap-4">
                   <div className="sm:col-span-7">
@@ -53,7 +53,7 @@ export function Credentials() {
 
           <Reveal>
             <h3 className="font-serif text-2xl">Quizzing, debate and hackathons</h3>
-            <ul className="mt-4 divide-y divide-rule border-y border-ink/25">
+            <ul className="mt-4 divide-y divide-rule border-y border-rule">
               {profile.achievements.map((a) => (
                 <li key={a.title} className="grid gap-1 py-4 sm:grid-cols-12 sm:gap-4">
                   <div className="sm:col-span-10">
@@ -70,7 +70,7 @@ export function Credentials() {
         <div className="space-y-14 lg:col-span-5">
           <Reveal>
             <h3 className="font-serif text-2xl">Leadership and practice</h3>
-            <ul className="mt-4 divide-y divide-rule border-y border-ink/25">
+            <ul className="mt-4 divide-y divide-rule border-y border-rule">
               {profile.leadership.map((l) => (
                 <li key={l.title} className="py-4">
                   <div className="flex items-baseline justify-between gap-4">
@@ -85,7 +85,7 @@ export function Credentials() {
 
           <Reveal>
             <h3 className="font-serif text-2xl">Skills</h3>
-            <dl className="mt-4 divide-y divide-rule border-y border-ink/25">
+            <dl className="mt-4 divide-y divide-rule border-y border-rule">
               {profile.skills.map((s) => (
                 <div key={s.group} className="py-3">
                   <dt className="font-sans text-sm font-medium">{s.group}</dt>

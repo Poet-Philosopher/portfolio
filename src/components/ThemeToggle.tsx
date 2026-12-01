@@ -24,8 +24,8 @@ export function ThemeToggle() {
 
   const label =
     theme === "dark"
-      ? "Switch to paper and ink (light theme)"
-      : "Switch to terminal at midnight (dark theme)";
+      ? "Switch to the light theme"
+      : "Switch to the dark theme";
 
   return (
     <button type="button" onClick={toggle} className="btn-icon" aria-label={theme ? label : "Switch theme"} title={theme ? label : "Switch theme"}>

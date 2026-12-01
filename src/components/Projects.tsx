@@ -1,6 +1,7 @@
 import { groups, projects, type Project } from "@/data/projects";
 import { getGithubRepos, repoUrl, type RepoMeta } from "@/lib/github";
 import { formatDate } from "@/lib/format";
+import { SpotlightPanel } from "@/components/SpotlightPanel";
 import { Reveal } from "@/components/Reveal";
 import { Section, SectionHeading } from "@/components/Section";
 
@@ -20,7 +21,7 @@ export async function Projects() {
               <h3 className="font-serif text-2xl">{g.title}</h3>
               <p className="mt-1 max-w-prose font-sans text-sm text-muted">{g.blurb}</p>
             </Reveal>
-            <div className="mt-6 divide-y divide-rule border-y border-ink/25">
+            <div className="mt-6 space-y-5">
               {projects
                 .filter((p) => p.group === g.id)
                 .map((p) => (
@@ -41,14 +42,15 @@ function ProjectEntry({ project: p, meta, githubOk }: { project: Project; meta?:
   const more = p.details.slice(3);
 
   return (
-    <article className="grid gap-8 py-10 md:grid-cols-12 md:gap-10">
+    <SpotlightPanel className="p-6 md:p-8">
+    <article className="grid gap-8 md:grid-cols-12 md:gap-10">
       <div className="md:col-span-5">
         <div className="flex items-baseline justify-between gap-4">
           <h4 className="font-serif text-2xl leading-tight">{p.title}</h4>
           {p.period && <span className="shrink-0 font-mono text-xs text-muted">{p.period}</span>}
         </div>
         {p.tag && <p className="mt-1 font-sans text-xs text-muted">{p.tag}</p>}
-        <p className="mt-3 font-serif italic text-muted">{p.epigraph}</p>
+        <p className="mt-3 font-serif text-muted">{p.epigraph}</p>
         <p className="mt-5">{p.problem}</p>
 
         <div className={`mt-6 flex flex-wrap gap-3 ${p.liveUrl || showCode || p.links?.length ? "" : "hidden"}`}>
@@ -110,5 +112,6 @@ function ProjectEntry({ project: p, meta, githubOk }: { project: Project; meta?:
         )}
       </div>
     </article>
+    </SpotlightPanel>
   );
 }

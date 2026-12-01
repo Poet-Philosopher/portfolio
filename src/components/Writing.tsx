@@ -18,9 +18,9 @@ export function Writing({ data }: { data: WritingData }) {
   const live = data.source === "live";
 
   const seal = channel.imageUrl ? (
-    <Image src={channel.imageUrl} alt="poet philosopher channel image" width={56} height={56} unoptimized className="h-14 w-14 rounded-full border border-ink/25 object-cover" />
+    <Image src={channel.imageUrl} alt="poet philosopher channel image" width={56} height={56} unoptimized className="h-14 w-14 rounded-full border border-rule object-cover" />
   ) : (
-    <span aria-hidden="true" className="flex h-14 w-14 items-center justify-center rounded-full border border-ink/25 font-serif text-xl italic">pp</span>
+    <span aria-hidden="true" className="flex h-14 w-14 items-center justify-center rounded-full border border-rule font-mono text-lg">pp</span>
   );
 
   return (
@@ -36,10 +36,10 @@ export function Writing({ data }: { data: WritingData }) {
 
       {feature ? (
         <Reveal>
-          <article className="grid gap-8 border-y border-ink/25 py-10 md:grid-cols-12 md:gap-10">
+          <article className="grid gap-8 border-y border-rule py-10 md:grid-cols-12 md:gap-10">
             {feature.image && (
               <div className="md:col-span-5">
-                <Image src={feature.image} alt={`Cover image for ${feature.title}`} width={800} height={520} unoptimized className="aspect-[16/10] w-full border border-ink/20 object-cover" />
+                <Image src={feature.image} alt={`Cover image for ${feature.title}`} width={800} height={520} unoptimized className="aspect-[16/10] w-full border border-rule object-cover" />
               </div>
             )}
             <div className={feature.image ? "md:col-span-7" : "md:col-span-12 md:max-w-[62ch]"}>
@@ -56,7 +56,7 @@ export function Writing({ data }: { data: WritingData }) {
           </article>
         </Reveal>
       ) : (
-        <div className="border-y border-ink/25 py-10">
+        <div className="border-y border-rule py-10">
           <p className="max-w-prose">The essays live on Substack. The list will appear here once the feed has been read.</p>
           <a href={writingConfig.baseUrl} target="_blank" rel="noopener noreferrer" className="btn btn-solid mt-5">Open poet philosopher on Substack</a>
         </div>
@@ -65,8 +65,8 @@ export function Writing({ data }: { data: WritingData }) {
       {rest.length > 0 && <EssayBrowser items={rest} tags={tags} gridSize={writingConfig.gridSize} />}
 
       {epigraph && (
-        <figure className="mt-16 border-l-[3px] border-double border-accent/65 pl-6">
-          <blockquote className="hang-quote max-w-[44ch] font-serif text-2xl italic leading-snug">{`\u201C${epigraph.text}\u201D`}</blockquote>
+        <figure className="mt-16 border-l border-accent pl-6">
+          <blockquote className="hang-quote max-w-[44ch] font-serif text-2xl leading-snug">{`\u201C${epigraph.text}\u201D`}</blockquote>
           <figcaption className="mt-2 font-sans text-sm text-muted">
             From{" "}
             <a href={epigraph.essay.link} target="_blank" rel="noopener noreferrer" className="link">{epigraph.essay.title}</a>
@@ -83,7 +83,7 @@ async function Subscribe() {
   const { baseUrl, displayName, handle, showEmbed } = writingConfig;
   const audience = await getAudience();
   return (
-    <div className="mt-16 grid gap-8 border border-ink/25 bg-surface p-6 md:grid-cols-12 md:p-8">
+    <div className="mt-16 grid gap-8 border border-rule bg-surface p-6 md:grid-cols-12 md:p-8 rounded-md">
       <div className="md:col-span-7">
         <h3 className="font-serif text-2xl">Subscribe to {displayName}</h3>
         <p className="mt-2 max-w-prose text-[0.97rem]">Essays on philosophy, political history and culture, sent when they are ready.</p>
@@ -100,7 +100,7 @@ async function Subscribe() {
       </div>
       <div className="md:col-span-5">
         {showEmbed ? (
-          <iframe src={`${baseUrl}/embed`} title={`Subscribe to ${displayName}`} className="h-[150px] w-full border border-ink/25 bg-white" loading="lazy" />
+          <iframe src={`${baseUrl}/embed`} title={`Subscribe to ${displayName}`} className="h-[150px] w-full border border-rule bg-white" loading="lazy" />
         ) : (
           <form action={`${baseUrl}/subscribe`} method="get" target="_blank" className="flex flex-col gap-3">
             <label htmlFor="sub-email" className="font-sans text-sm">Email address</label>

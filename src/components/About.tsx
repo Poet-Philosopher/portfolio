@@ -15,7 +15,7 @@ export function About() {
         </Reveal>
         {profile.headshot && (
           <div className="md:col-span-4">
-            <Image src={profile.headshot} alt="Portrait of Abhimanyu Patel" width={480} height={600} className="h-auto w-full max-w-xs border border-ink/25 object-cover" />
+            <Image src={profile.headshot} alt="Portrait of Abhimanyu Patel" width={480} height={600} className="h-auto w-full max-w-xs border border-rule object-cover" />
           </div>
         )}
       </div>

@@ -27,7 +27,7 @@ export function Research() {
         </aside>
 
         <div className="lg:col-span-8">
-          <ul className="divide-y divide-rule border-y border-ink/25">
+          <ul className="divide-y divide-rule border-y border-rule">
             {research.findings.map((f) => (
               <li key={f.title}>
                 <Reveal className="grid gap-2 py-6 md:grid-cols-12 md:gap-8">
@@ -41,7 +41,7 @@ export function Research() {
           <div className="mt-14">
             <h4 className="font-serif text-2xl">The Care Moat framework</h4>
             <p className="mt-2 max-w-prose font-sans text-sm text-muted">{research.careMoat.intro}</p>
-            <ol className="mt-6 grid border border-ink/25 bg-surface md:grid-cols-3">
+            <ol className="mt-6 grid border border-rule bg-surface md:grid-cols-3">
               {research.careMoat.steps.map((s, i) => (
                 <li key={s.label} className={`p-5 ${i > 0 ? "border-t border-rule md:border-l md:border-t-0" : ""}`}>
                   <p className="font-sans text-sm font-medium text-accent">{s.label}</p>
